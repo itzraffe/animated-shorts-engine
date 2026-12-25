@@ -9,6 +9,11 @@
 - JavaScript syntax checks, Python bytecode compilation, shell syntax check, and framing JSON parse passed.
 - Added offline integrity tests, `AGENTS.md`, and `MAINTENANCE.md`.
 
+## Update
+
+- Native test render runs in this sandbox: 8 frames at 540x960 written and reviewed on a contact sheet. Frame 95 has the BEDROOM sign partly occluded by the hero (open issue, see PROBLEMS_AND_FIXES.md).
+- Full 300-frame render and a demo video have not been produced.
+
 ## Blockers / not verified
 
 - Native render test did not start: `OSError: libGLESv2.so.2: cannot open shared object file`.
