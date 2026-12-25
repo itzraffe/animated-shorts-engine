@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.mp4
+frames/
+renders/
+node_modules/
+.DS_Store
+engine/tomorrow-door-v3/geometry.bin
+engine/tomorrow-door-v3/frames.json
+engine/tomorrow-door-v3/test_*.jpg

@@ -1,0 +1,23 @@
+name: ci
+on:
+  push:
+  pull_request:
+jobs:
+  integrity:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: JavaScript syntax
+        run: for f in engine/tomorrow-door-v3/*.mjs; do node --check "$f"; done
+      - name: Python compilation
+        run: python -m py_compile engine/tomorrow-door-v3/*.py tests/*.py
+      - name: JSON validity
+        run: python -m json.tool engine/tomorrow-door-v3/framing_check.json >/dev/null
+      - name: Offline integrity tests
+        run: python -m unittest discover -s tests -v
