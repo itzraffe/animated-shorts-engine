@@ -1,13 +1,13 @@
 # animated-shorts-engine
 
-An experimental animation pipeline: a Three.js scene and export path, plus a native EGL / OpenGL ES 3 renderer. The included proof of concept is **Tomorrow's Door V3**, a 10-second, 9:16 animated scene.
+An experimental animation pipeline combining a Three.js scene/export path with a native EGL / OpenGL ES 3 renderer. The current proof of concept is **Tomorrow's Door V3**, a 10-second vertical animated scene.
 
-## Status (verified vs not verified)
+## Project status
 
-- **Verified in the authoring environment:** `node export.mjs` wrote a 300-frame manifest and geometry binary (218,160 vertices, 55 dynamic meshes); `python audio.py` generated the audio bed; JavaScript syntax checks, Python compilation, the shell check, JSON checks and the offline integrity tests passed.
-- **Not verified:** the native render. The authoring sandbox lacked `libGLESv2.so.2`, so `render.py` never ran there. There is no demo video, and no frames have been reviewed.
-- **Not implemented yet:** a scene schema, a cache keyed by input hashes, and automated pose, camera or lip-sync tests.
-- This is **not a unified production engine**. The Three.js path and the Blender path are separate, and only the Three.js path is in this repository.
+- **Published render:** the [v0.1.0 release](https://github.com/itzraffe/animated-shorts-engine/releases/tag/v0.1.0) includes a 10-second, 1080×1920, 30 fps H.264 render (300 frames).
+- **Known visual issue:** the BEDROOM sign is partly occluded by the hero in one shot; see [PROBLEMS_AND_FIXES.md](PROBLEMS_AND_FIXES.md).
+- **Automated checks:** CI checks JavaScript syntax, Python compilation, JSON validity and offline integrity tests. CI does **not** render video or certify visual quality.
+- **Early-stage limitations:** this is not yet a unified production engine. There is no formal scene schema, input-hash cache, or automated pose, camera or lip-sync test suite.
 
 ## Quick start
 
@@ -18,24 +18,28 @@ python audio.py            # writes sound.wav (not stored in the repo)
 python render.py --test    # needs EGL + OpenGL ES 3 runtime libraries, numpy, Pillow, FFmpeg
 ```
 
-Offline checks (no renderer needed):
+Run offline checks without the renderer:
 
 ```sh
 python -m unittest discover -s tests -v
 for f in engine/tomorrow-door-v3/*.mjs; do node --check "$f"; done
 ```
 
-## Layout
+## Repository layout
 
-- `engine/tomorrow-door-v3/` — scene (`world.mjs`), timing helpers (`staging.mjs`), exporter (`export.mjs`), native renderer (`render.py`), audio bed (`audio.py`), standalone viewer builder (`build_player.py`), framing report, and vendored three.js libraries under `vendor/`.
+- `engine/tomorrow-door-v3/` — scene (`world.mjs`), timing helpers (`staging.mjs`), exporter (`export.mjs`), native renderer (`render.py`), audio bed (`audio.py`), standalone viewer builder (`build_player.py`), framing report, and vendored Three.js libraries.
 - `docs/ARCHITECTURE.md` — data flow and known gaps.
-- `docs/` and `tests/` — offline integrity tests and CI checks.
-- `AGENTS.md`, `MAINTENANCE.md`, `PROGRESS.md`, `PROBLEMS_AND_FIXES.md` — resume points and an honest status register.
+- `docs/` and `tests/` — documentation, offline integrity tests and CI checks.
+- `AGENTS.md`, `MAINTENANCE.md`, `PROGRESS.md`, `PROBLEMS_AND_FIXES.md` — contributor guidance and project status.
+
+## Release artifact
+
+The v0.1.0 release provides the rendered MP4 as a release asset; it is not committed to the source tree. See the [release page](https://github.com/itzraffe/animated-shorts-engine/releases/tag/v0.1.0).
 
 ## Not included
 
-The Blender-oriented character skill, the supplied GLB and `.sculta` character files, and the generated `sound.wav` are **not** in this repository because their redistribution rights are not yet confirmed. See `NOTICE.md`. OpenMontage (AGPL-3.0) and the Sculta binary are not bundled.
+The Blender-oriented character skill, supplied GLB and `.sculta` character files, and generated `sound.wav` are not included because redistribution rights have not been confirmed. OpenMontage (AGPL-3.0) and the Sculta binary are not bundled. See `NOTICE.md`.
 
 ## Licence
 
-The original project files are MIT (see `LICENSE`). Third-party files keep their own licences: three.js (MIT) and the MgOpen font (see `engine/tomorrow-door-v3/vendor/`).
+Original project files are MIT (see `LICENSE`). Third-party files retain their own licences; see notices in `engine/tomorrow-door-v3/vendor/`.

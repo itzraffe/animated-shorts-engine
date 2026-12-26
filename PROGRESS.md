@@ -1,26 +1,25 @@
 # Progress / resume point
 
-## Verified in this workspace
+## Verified project work
 
-- Extracted the supplied archive without modifying the original ZIP.
-- Inspected the Three.js source, Blender-oriented skill, asset files, existing docs, CI workflow, and vendor license notices.
-- `node export.mjs` completed: exported geometry for 300 frames, 218,160 vertices, 55 dynamic meshes.
-- `python audio.py` completed and generated the source audio bed.
-- JavaScript syntax checks, Python bytecode compilation, shell syntax check, and framing JSON parse passed.
-- Added offline integrity tests, `AGENTS.md`, and `MAINTENANCE.md`.
+- The public repository contains the MIT-licensed source tree; the Blender-oriented skill and assets with unconfirmed redistribution rights are excluded.
+- `node export.mjs` exported geometry for 300 frames (218,160 vertices and 55 dynamic meshes).
+- `python audio.py` generated the source audio bed locally; the generated WAV is not committed.
+- JavaScript syntax checks, Python compilation, shell syntax checks, framing JSON validation and offline integrity tests have been run.
+- The v0.1.0 release includes a full native render: 10 seconds, 1080×1920, 30 fps, 300-frame H.264 MP4. The release notes report approximately 40 seconds to render with Mesa llvmpipe / OpenGL ES 3.2.
+- Render frames were reviewed using a contact sheet; review was not a frame-by-frame visual QA pass.
 
-## Update
+## Known issue
 
-- Native test render runs in this sandbox: 8 frames at 540x960 written and reviewed on a contact sheet. Frame 95 has the BEDROOM sign partly occluded by the hero (open issue, see PROBLEMS_AND_FIXES.md).
-- Full 300-frame render completed (10.0 s, 1080×1920, 30 fps), frames reviewed on a contact sheet. Playback reviewed at contact-sheet level only, not frame by frame.
+- The BEDROOM sign is partly occluded by the hero in one shot. This is a staging/occlusion issue, not a frame-edge crop. A camera-only adjustment did not resolve it and was reverted. See `PROBLEMS_AND_FIXES.md`.
 
-## Blockers / not verified
+## Remaining gaps
 
-- Native render test did not start: `OSError: libGLESv2.so.2: cannot open shared object file`.
-- Blender is not installed in this environment; the Blender skill's visual outputs were not reproduced.
-- No playable MP4, demo video, contact sheet, or browser playback was produced or reviewed.
-- The recovered Blender skill, supplied GLB/Sculta assets, and generated WAV have unresolved redistribution/license status. Do not include them in a public repository until permission is documented.
-- Public repository itzraffe/animated-shorts-engine was created by the owner and filled with the public tree (MIT engine files only; skill and assets excluded). No release tag was created.
+- The project is an early prototype, not a unified production engine.
+- No formal scene schema or deterministic input-hash cache is implemented.
+- Automated pose, camera and lip-sync regression tests are not implemented.
+- The Blender skill, supplied GLB / Sculta assets and generated WAV remain excluded pending documented redistribution rights.
+- CI validates source integrity and syntax; it does not render video or measure visual quality.
 
 ## Resume commands
 
@@ -31,4 +30,4 @@ python audio.py
 python render.py --test
 ```
 
-Install/enable EGL + OpenGL ES 3 runtime libraries first. Review the test frames before attempting the full render. Separately obtain explicit license grants for the skill, assets, and WAV before public distribution.
+The native renderer requires EGL and OpenGL ES 3 runtime libraries, numpy, Pillow and FFmpeg. Review test frames before a full render. Confirm licences before adding third-party assets.

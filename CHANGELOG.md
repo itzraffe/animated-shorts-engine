@@ -1,11 +1,14 @@
 # Changelog
 
 ## v0.1.0
-- Full native render verified: `python render.py` wrote a 10.0 s, 1080×1920, 30 fps, 300-frame H.264 file (about 6.6 MB) in about 40 s in this environment (Mesa llvmpipe, OpenGL ES 3.2). Frames reviewed on a contact sheet; the sign partly covered by the hero in the first bedroom shot is still open.
-- Source-only release: no demo video is committed; the rendered file is not in the repository.
+
+- Published the initial source release and a rendered 10-second, 1080×1920, 30 fps, 300-frame H.264 MP4 as a release asset.
+- Release notes report a render time of approximately 40 seconds using Mesa llvmpipe / OpenGL ES 3.2.
+- Frames were reviewed on a contact sheet. The BEDROOM sign remains partly occluded by the hero in one shot.
+- The MP4 is attached to the GitHub release and is not committed to the source tree.
 
 ## Unreleased
-- Initial public import: Tomorrow's Door V3 Three.js export path, native renderer source, audio bed script, offline integrity tests and CI syntax checks.
-- Not included: the Blender skill, the GLB/`.sculta` assets and the generated `sound.wav` (licences pending; see NOTICE.md).
-- The native render has not yet been run to completion in the authoring environment; no demo video is included.
-- CI: JavaScript and Python syntax, JSON validity and offline tests. CI does not render video.
+
+- Documentation consistency updates and clarification of verified capabilities and known limitations.
+- CI covers JavaScript syntax, Python compilation, JSON validity and offline integrity tests; it does not render video or certify visual quality.
+- The Blender-oriented skill, GLB / Sculta character files and generated WAV remain excluded pending confirmed redistribution rights.
