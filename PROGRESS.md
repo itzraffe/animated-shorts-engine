@@ -12,7 +12,7 @@
 ## Update
 
 - Native test render runs in this sandbox: 8 frames at 540x960 written and reviewed on a contact sheet. Frame 95 has the BEDROOM sign partly occluded by the hero (open issue, see PROBLEMS_AND_FIXES.md).
-- Full 300-frame render and a demo video have not been produced.
+- Full 300-frame render completed (10.0 s, 1080×1920, 30 fps), frames reviewed on a contact sheet. Playback reviewed at contact-sheet level only, not frame by frame.
 
 ## Blockers / not verified
 
